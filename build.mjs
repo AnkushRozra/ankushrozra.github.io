@@ -6,6 +6,7 @@ import { projects } from "./content/projects.mjs";
 import { packages, pypiProfile } from "./content/packages.mjs";
 import { site, person, snapshot, experience, skills, credentials, network } from "./content/resume.mjs";
 
+const mail = `mailto:${person.email}?subject=${encodeURIComponent(person.hello.subject)}&amp;body=${encodeURIComponent(person.hello.body.replace(/\n/g, "\r\n"))}`;
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const dl = JSON.parse(readFileSync("content/downloads.json", "utf8"));
@@ -45,7 +46,7 @@ const img = (root, [file, alt], { eager = false } = {}) => {
 
 const links = () =>
   [
-    ["Email", `mailto:${person.email}`, person.email],
+    ["Email", `${mail}`, person.email],
     ["Phone", `tel:${person.phone.replace(/\s/g, "")}`, person.phone],
     ["LinkedIn", person.linkedin, person.linkedin.replace("https://www.", "")],
     site.github && ["GitHub", site.github, site.github.replace("https://", "")],
@@ -157,7 +158,7 @@ const home = `
     <p class="role">${esc(person.title)}</p>
     <h1>${esc(person.headline)}</h1>
     <p class="intro">${esc(person.intro)}</p>
-    <p class="actions"><a class="button" href="mailto:${person.email}">Email me</a><a class="button ghost" href="${person.linkedin}">LinkedIn</a><a class="button ghost" href="${site.github}">GitHub</a><a class="button ghost" href="../${RESUME}">Download resume</a></p>
+    <p class="actions"><a class="button" href="${mail}">Email me</a><a class="button ghost" href="${person.linkedin}">LinkedIn</a><a class="button ghost" href="${site.github}">GitHub</a><a class="button ghost" href="../${RESUME}">Download resume</a></p>
   </div>
   ${skillNetwork()}
 </section>
@@ -234,6 +235,7 @@ const fields = {
 <meta property="og:image" content="${site.url}/assets/img/world.webp">
 <link rel="canonical" href="${site.url}/">`,
   demos: JSON.stringify(Object.fromEntries(projects.map((p) => [p.name, { drawn: !p.hero, steps: demoSteps[p.name] ?? p.hero.chapters.map(([, title, text], i) => [p.name === "ApplyMate" ? [0, 3.4, 8.6, 13.8][i] : i * 5.2, title, text]) }]))).replace(/</g, "\\u003c"),
+  mail,
   css: versioned("world/world.css"), js: versioned("world/world.js"), fold: FOLD_JS, mini: MINI, resume: RESUME, downloads: num(milestone),
 };
 writeFileSync("index.html", readFileSync("content/world.html", "utf8").replace(/\r\n/g, "\n").replace(/\{\{(\w+)\}\}/g, (_, k) => fields[k]));

@@ -23,7 +23,7 @@
     <details class="contact">
       <summary aria-label="Contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></summary>
       <div>
-        <a href="mailto:ankush1611996@gmail.com">Email me</a>
+        <a href="{{mail}}">Email me</a>
         <button type="button" id="copy" data-text="ankush1611996@gmail.com">Copy email address</button>
         <a href="https://www.linkedin.com/in/ankushtp">LinkedIn</a>
         <a href="https://github.com/AnkushRozra">GitHub</a>
@@ -41,7 +41,7 @@
     <p class="role">Product and Project Manager</p>
     <h1>I turn rough ideas into working products.</h1>
     <p>Walk through a working day with me. Each room has a problem to sort out, and the sketch I carry grows into a product.</p>
-    <p class="row"><button type="button" class="go" data-go="0">Start the day</button><a class="line" href="mailto:ankush1611996@gmail.com">Email me</a></p>
+    <p class="row"><button type="button" class="go" data-go="0">Start the day</button><a class="line" href="{{mail}}">Email me</a></p>
     <p class="world">Or just keep scrolling.</p>
   </section>
 
@@ -103,14 +103,14 @@
     </ul>
     <div id="shelf"></div>
     <div id="feature" hidden><p aria-live="polite"></p><ol class="steps"></ol><p class="drawn">Animated illustration</p><p class="row"><a class="go" href="projects/">Open</a></p></div>
-    <p class="row"><button type="button" class="line" data-act="end">End the day</button><a class="line" href="mailto:ankush1611996@gmail.com">Email me</a></p>
+    <p class="row"><button type="button" class="line" data-act="end">End the day</button><a class="line" href="{{mail}}">Email me</a></p>
   </section>
 
   <section class="end" data-stop="6">
     <h2>That's my day. Let's talk about yours.</h2>
     <p>If you are hiring for a product or project role, I would like to hear from you.</p>
     <ul class="connect">
-      <li><a class="go" href="mailto:ankush1611996@gmail.com">Email me</a></li>
+      <li><a class="go" href="{{mail}}">Email me</a></li>
       <li><a class="line" href="https://www.linkedin.com/in/ankushtp">LinkedIn</a></li>
       <li><a class="line" href="https://github.com/AnkushRozra">GitHub</a></li>
       <li><a class="line" href="{{resume}}">Resume</a></li>
@@ -120,6 +120,6 @@
 </main>
 
 <script type="application/json" id="demos">{{demos}}</script>
-<nav class="day" aria-label="The day" id="day"></nav>
+<nav class="day" aria-label="The day"><div id="day"></div></nav>
 </body>
 </html>

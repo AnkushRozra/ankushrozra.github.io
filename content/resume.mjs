@@ -11,6 +11,8 @@ export const person = {
   title: "Product and Project Manager",
   place: "Mohali, India",
   email: "ankush1611996@gmail.com",
+  // "Email me" opens with this already written; people can change it before sending.
+  hello: { subject: "An opportunity to discuss", body: "Hi Ankush,\n\nI would love to reach out and see if we can connect about an opportunity we have.\n\n" },
   phone: "+91 75081 26642",
   linkedin: "https://www.linkedin.com/in/ankushtp",
   headline: "I turn rough ideas into working products.",

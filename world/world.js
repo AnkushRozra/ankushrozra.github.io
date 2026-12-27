@@ -355,10 +355,26 @@ const TURN = Math.PI * 2;
 let home0 = 0, over = false;
 const root = document.documentElement;
 
-const buttons = day.map((d, i) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<b>${clock(d.t)}</b><span>${d.name}</span><i>${["Way in", "Stand-up", "Plan", "Build", "Release", "Desk"][i]}</i>`; b.setAttribute("aria-label", `${clock(d.t)}, ${d.name}`); b.onclick = () => goTo(i); $("#day").append(b); return b; });
+const buttons = day.map((d, i) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<b>${clock(d.t)}</b><span>${d.name}</span>`; b.setAttribute("aria-label", `${clock(d.t)}, ${d.name}`); b.onclick = () => goTo(i); $("#day").append(b); return b; });
 const signs = day.map((d, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = d.name; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.onclick = () => goTo(i); $("#signs").append(b); return b; });
 const heights = [3.8, 4.4, 4.4, 4.6, 5.2, 5.4];
 const done = day.map(() => false);
+// On phones the day is a slider: the current room sits in the middle, and sliding to another one goes there.
+const track = $("#day");
+const centre = (behavior = still ? "auto" : "smooth") => { const b = buttons[Math.max(stop, 0)]; track.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - track.clientWidth / 2, behavior }); };
+let held = false, slid = false, settle;
+const settled = () => {
+  clearTimeout(settle); if (!slid || held) return;
+  settle = setTimeout(() => {
+    slid = false; const mid = track.scrollLeft + track.clientWidth / 2, off = buttons.map((b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid)), i = off.indexOf(Math.min(...off));
+    if (i !== Math.max(stop, 0)) goTo(i); else centre();
+  }, 140);
+};
+track.addEventListener("touchstart", () => { held = true; }, { passive: true });
+track.addEventListener("touchmove", () => { slid = true; }, { passive: true });
+for (const e of ["touchend", "touchcancel"]) track.addEventListener(e, () => { held = false; settled(); });
+track.addEventListener("scroll", settled, { passive: true });
+new ResizeObserver(() => centre("auto")).observe(track);
 const finish = (i) => { done[i] = true; $(`section[data-stop="${i}"]`).classList.add("solved"); buttons[i].classList.add("done"); buttons[i].setAttribute("aria-label", `${clock(day[i].t)}, ${day[i].name}, sorted`); };
 
 const show = (n) => document.querySelectorAll("main section").forEach((s) => s.classList.toggle("on", +s.dataset.stop === n));
@@ -368,7 +384,7 @@ function goTo(i) {
   stop = clamp(i, -1, day.length - 1); fill = 0; ready = false;
   if (stop >= 0) spinTo = home0 = Math.round(spin / TURN) * TURN + (day[stop].face ?? 0); // face the front again, the short way round
   show(stop);
-  buttons.forEach((b, k) => k === stop ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  buttons.forEach((b, k) => k === stop ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")); centre();
   if (shown >= 0) feature(shown);
   if (stop === 0) { finish(0); showYear(0); }
   if (stop === 5) { finish(5); lightUp(); }
@@ -413,7 +429,7 @@ function scrolled(px) {
 const ownScroll = (e) => { const s = e.target.closest?.("section"); return s && s.scrollHeight > s.clientHeight + 2; }; // a panel that scrolls by itself
 addEventListener("wheel", (e) => { if (!ownScroll(e) && !e.ctrlKey) scrolled(e.deltaY * (e.deltaMode ? 30 : 1)); }, { passive: true });
 let touch;
-addEventListener("touchstart", (e) => { touch = e.touches.length === 1 && !ownScroll(e) && !e.target.closest("#shelf") ? e.touches[0].clientY : undefined; }, { passive: true });
+addEventListener("touchstart", (e) => { touch = e.touches.length === 1 && !ownScroll(e) && !e.target.closest("#shelf, #day") ? e.touches[0].clientY : undefined; }, { passive: true });
 addEventListener("touchmove", (e) => { if (touch === undefined) return; const y = e.touches[0].clientY; scrolled((touch - y) * 2.2); touch = y; }, { passive: true });
 
 // Drag to turn the world a little; click a place to go there.
