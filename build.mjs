@@ -6,6 +6,7 @@ import { projects } from "./content/projects.mjs";
 import { packages, pypiProfile } from "./content/packages.mjs";
 import { site, person, snapshot, experience, skills, credentials, network } from "./content/resume.mjs";
 
+const whatsapp = `https://wa.me/${person.phone.replace(/\D/g, "")}?text=${encodeURIComponent(person.hello.body.trim())}`;
 const mail = `mailto:${person.email}?subject=${encodeURIComponent(person.hello.subject)}&amp;body=${encodeURIComponent(person.hello.body.replace(/\n/g, "\r\n"))}`;
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -48,6 +49,7 @@ const links = () =>
   [
     ["Email", `${mail}`, person.email],
     ["Phone", `tel:${person.phone.replace(/\s/g, "")}`, person.phone],
+    ["WhatsApp", whatsapp, person.phone],
     ["LinkedIn", person.linkedin, person.linkedin.replace("https://www.", "")],
     site.github && ["GitHub", site.github, site.github.replace("https://", "")],
   ].filter(Boolean);
@@ -236,6 +238,7 @@ const fields = {
 <link rel="canonical" href="${site.url}/">`,
   demos: JSON.stringify(Object.fromEntries(projects.map((p) => [p.name, { drawn: !p.hero, steps: demoSteps[p.name] ?? p.hero.chapters.map(([, title, text], i) => [p.name === "ApplyMate" ? [0, 3.4, 8.6, 13.8][i] : i * 5.2, title, text]) }]))).replace(/</g, "\\u003c"),
   mail,
+  whatsapp,
   css: versioned("world/world.css"), js: versioned("world/world.js"), fold: FOLD_JS, mini: MINI, resume: RESUME, downloads: num(milestone),
 };
 writeFileSync("index.html", readFileSync("content/world.html", "utf8").replace(/\r\n/g, "\n").replace(/\{\{(\w+)\}\}/g, (_, k) => fields[k]));
