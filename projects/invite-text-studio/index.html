@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InviteSwap | Ankush Kumar</title>
+<meta name="description" content="Changes the names, dates and venue in a finished invitation video, without the original project file.">
+<meta property="og:title" content="InviteSwap | Ankush Kumar">
+<meta property="og:description" content="Changes the names, dates and venue in a finished invitation video, without the original project file.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ankushrozra.github.io/projects/invite-text-studio/">
+<meta property="og:image" content="https://ankushrozra.github.io/assets/img/invite-hero.webp">
+<link rel="canonical" href="https://ankushrozra.github.io/projects/invite-text-studio/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=8d1c0f8c">
+<script src="../../assets/fold.js?v=e2b778fb"></script>
+<script type="module" src="../../assets/project.js?v=1257c9bb"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="../../simple/">Ankush Kumar</a>
+  <a class="to-world" href="../../" data-fold="world"><span class="isle"><img src="../../world/miniature.webp" alt=""></span><span>Walk <i>through </i>my day</span></a>
+  <nav aria-label="Main">
+    <a href="../../simple/#experience">Experience</a>
+    <a href="../../simple/#built">Things I built</a>
+    <a class="button small" href="../../assets/Ankush-Kumar-Resume.pdf">Resume</a>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <header class="wrap project-head">
+    <p class="back"><a href="../">All projects</a></p>
+    <h1>InviteSwap</h1>
+    <p class="intro">Changes the names, dates and venue in a finished invitation video, without the original project file.</p>
+    <p class="code"><a class="icon" href="https://github.com/AnkushRozra/InviteSwap" aria-label="View the code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></p>
+  </header>
+  <div class="wrap film">
+    <video src="../../assets/img/invite-hero.mp4" poster="../../assets/img/invite-hero.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Screen recording: an invitation video is uploaded, its names, date and venue are retyped, and the new version plays next to the original"></video>
+    <ol><li><button type="button" data-at="0"><strong>Upload a finished video</strong><span>It finds the text and erases it from every frame.</span></button></li><li><button type="button" data-at="7.7"><strong>Type the new details</strong><span>Names, date, venue and address.</span></button></li><li><button type="button" data-at="18.2"><strong>Adjust the look</strong><span>Font, size, colour and position.</span></button></li><li><button type="button" data-at="24.4"><strong>Compare</strong><span>Original on the left, new version on the right.</span></button></li></ol>
+  </div>
+  
+  
+  <div class="wrap columns">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Invitation videos usually arrive as a flat MP4. Changing one name means going back to the designer. This tool finds every line of text in the video and turns it into a field you can type in.</p>
+      <h2>What it does</h2>
+      <dl class="features"><div><dt>Finds every line</dt><dd>Text recognition runs through the video and groups lines by scene. Names that repeat are edited together.</dd></div><div><dt>Removes the old text</dt><dd>The background behind each letter is rebuilt frame by frame, through zooms, fades and falling petals.</dd></div><div><dt>Keeps the animation</dt><dd>The movement and fade of the original line are measured and applied to the new one.</dd></div><div><dt>Matches the font</dt><dd>It picks the closest of 40 Google Fonts, and you can change the style yourself.</dd></div></dl>
+      <h2>People and objects stay in front</h2>
+      <p>In the hardest test video, dancers and opening doors pass in front of the text. Placing new text on top would look pasted on, so the tool works out which pixels were hidden in the original and hides the new text in the same places.</p>
+      <h2>Limits</h2>
+      <p>Highly textured backgrounds and lines split across several rows still need work.</p>
+    </div>
+    <aside>
+      <h2>How it works</h2>
+      <ol><li>Find the scenes</li><li>Read the text</li><li>Erase it cleanly</li><li>Measure the motion</li><li>Draw the new text</li></ol>
+      <h2>Built with</h2>
+      <p>Node.js, PaddleOCR, ONNX Runtime, FFmpeg, Canvas</p>
+      <p class="aside-note">The green invitation is a sample I made for this recording, with invented names. The upload step took about seven minutes and is sped up in the film. The recordings show the app under its earlier name, Invite Text Studio.</p>
+    </aside>
+  </div>
+  <section class="wrap reels landscape"><h2>Closer look</h2><div><figure><video src="../../assets/img/invite-clip-compare.mp4" poster="../../assets/img/invite-clip-compare.webp" controls muted loop playsinline preload="metadata" aria-label="The original and edited invitations playing side by side"></video><figcaption>The new text moves and fades like the old text</figcaption></figure><figure><video src="../../assets/img/invite-clip-edit.mp4" poster="../../assets/img/invite-clip-edit.webp" controls muted loop playsinline preload="metadata" aria-label="Typing new names, date and venue into the editor"></video><figcaption>Changing five lines</figcaption></figure><figure><video src="../../assets/img/invite-clip-style.mp4" poster="../../assets/img/invite-clip-style.webp" controls muted loop playsinline preload="metadata" aria-label="Moving a name down with the style controls"></video><figcaption>Moving a name to give it more room</figcaption></figure><figure><video src="../../assets/img/invite-clip-upload.mp4" poster="../../assets/img/invite-clip-upload.webp" controls muted loop playsinline preload="metadata" aria-label="Uploading an invitation and watching the progress bar"></video><figcaption>Uploading and reading a video, sped up</figcaption></figure></div></section>
+  
+  <section class="wrap shots gallery"><h2>Screenshots</h2><div><figure class="wide"><a href="../../assets/img/invite-found.webp"><img src="../../assets/img/invite-found.webp" alt="Editor listing nine text fields found in the invitation" width="1440" height="810" loading="lazy"></a><figcaption>Nine lines found. It misread Tara as Jara, which doesn't matter once you type the new name.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-edited.webp"><img src="../../assets/img/invite-edited.webp" alt="Editor showing the invitation with new names, date and venue" width="1440" height="810" loading="lazy"></a><figcaption>After the edit, with changed lines marked.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-side.webp"><img src="../../assets/img/invite-side.webp" alt="Original and edited invitation next to each other in the editor" width="1440" height="810" loading="lazy"></a><figcaption>Side by side with the original.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-style.webp"><img src="../../assets/img/invite-style.webp" alt="Style panel with font, weight, colour, size and position controls" width="1440" height="810" loading="lazy"></a><figcaption>Style controls for a single line.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-processing.webp"><img src="../../assets/img/invite-processing.webp" alt="Upload progress screen" width="1440" height="810" loading="lazy"></a><figcaption>Progress while a video is being read and cleaned.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-music.webp"><img src="../../assets/img/invite-music.webp" alt="Music panel with three choices" width="1440" height="810" loading="lazy"></a><figcaption>Keep the music, replace it or remove it.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-export.webp"><img src="../../assets/img/invite-export.webp" alt="Export panel with the finished video" width="1440" height="810" loading="lazy"></a><figcaption>The finished video, ready to download.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/invite-compare.webp"><img src="../../assets/img/invite-compare.webp" alt="Side by side: the original invitation, and the same frame with all text replaced by hash characters" width="1100" height="978" loading="lazy"></a><figcaption>A stress test on another invitation. Every line became # characters, still tucked behind the dress.</figcaption></figure></div></section>
+  <p class="wrap next"><a href="../upi-scan/"><span>Next</span><strong>ScanToPay</strong></a></p>
+</article>
+</main>
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Hiring for a product or project role? Let's talk.</h2>
+    <dl><div><dt>Email</dt><dd><a href="mailto:ankush1611996@gmail.com">ankush1611996@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+917508126642">+91 75081 26642</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ankushtp">linkedin.com/in/ankushtp</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/AnkushRozra">github.com/AnkushRozra</a></dd></div></dl>
+    <p class="fine">Ankush Kumar, Mohali, India</p>
+  </div>
+</footer>
+</body>
+</html>

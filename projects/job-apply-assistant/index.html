@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApplyMate | Ankush Kumar</title>
+<meta name="description" content="Fills in repetitive job application forms and stops when a person should decide.">
+<meta property="og:title" content="ApplyMate | Ankush Kumar">
+<meta property="og:description" content="Fills in repetitive job application forms and stops when a person should decide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ankushrozra.github.io/projects/job-apply-assistant/">
+<meta property="og:image" content="https://ankushrozra.github.io/assets/img/job-hero.webp">
+<link rel="canonical" href="https://ankushrozra.github.io/projects/job-apply-assistant/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=8d1c0f8c">
+<script src="../../assets/fold.js?v=e2b778fb"></script>
+<script type="module" src="../../assets/project.js?v=1257c9bb"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="../../simple/">Ankush Kumar</a>
+  <a class="to-world" href="../../" data-fold="world"><span class="isle"><img src="../../world/miniature.webp" alt=""></span><span>Walk <i>through </i>my day</span></a>
+  <nav aria-label="Main">
+    <a href="../../simple/#experience">Experience</a>
+    <a href="../../simple/#built">Things I built</a>
+    <a class="button small" href="../../assets/Ankush-Kumar-Resume.pdf">Resume</a>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <header class="wrap project-head">
+    <p class="back"><a href="../">All projects</a></p>
+    <h1>ApplyMate</h1>
+    <p class="intro">Fills in repetitive job application forms and stops when a person should decide.</p>
+    <p class="code"><a class="icon" href="https://github.com/AnkushRozra/ApplyMate" aria-label="View the code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></p>
+  </header>
+  <div class="wrap film">
+    <video src="../../assets/img/job-hero.mp4" poster="../../assets/img/job-hero.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Screen recording: the assistant fills in a job application, waits for a person to submit it, then learns a new answer"></video>
+    <ol><li><button type="button" data-at="0"><strong>Start a run</strong><span>It goes through matching jobs one by one.</span></button></li><li><button type="button" data-at="3.4"><strong>It fills the form</strong><span>Each answer comes from the saved profile.</span></button></li><li><button type="button" data-at="11"><strong>You check and submit</strong><span>The filled form waits in an open tab.</span></button></li><li><button type="button" data-at="22.6"><strong>Answer once</strong><span>A new question is saved and filled in next time.</span></button></li></ol>
+  </div>
+  
+  
+  <div class="wrap columns">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Job applications ask for the same details again and again, on forms that are all different. This assistant reads any form, matches each question to a stored fact and keeps track of every application.</p>
+      <h2>What it does</h2>
+      <dl class="features"><div><dt>Reads any form</dt><dd>It works out a label for each field on the page, which covers common hiring systems and plain company forms.</dd></div><div><dt>Learns answers</dt><dd>Fixed answers and profile facts come first. New questions are queued, answered once and reused.</dd></div><div><dt>Hands over</dt><dd>Captchas, unknown questions and finished company forms wait in an open tab for a person.</dd></div><div><dt>Tracks everything</dt><dd>A dashboard lists each job with its status and reason, and exports to CSV.</dd></div></dl>
+      <h2>It never makes up an answer</h2>
+      <p>Answers come only from the person's profile, and an unlisted skill counts as zero years. It does not create accounts, type passwords or solve captchas, and by default it stops before submitting on company sites.</p>
+      <h2>Limits</h2>
+      <p>Job sites restrict automation in their terms, so this is a personal project with daily caps, not a service.</p>
+    </div>
+    <aside>
+      <h2>How it works</h2>
+      <ol><li>Search with your keywords</li><li>Read the form</li><li>Fill from stored facts</li><li>Pause for review</li></ol>
+      <h2>Built with</h2>
+      <p>Python, Playwright, FastAPI, SQLite</p>
+      <p class="aside-note">The person, companies and jobs are made up, and the application forms run on my computer. The form filling, filters and tracking are the assistant working for real. The recordings show the app under its earlier name, Job Apply Bot.</p>
+    </aside>
+  </div>
+  <section class="wrap reels landscape"><h2>Closer look</h2><div><figure><video src="../../assets/img/job-clip-fill.mp4" poster="../../assets/img/job-clip-fill.webp" controls muted loop playsinline preload="metadata" aria-label="Recording of an application form being filled in field by field"></video><figcaption>Filling a form it has not seen before</figcaption></figure><figure><video src="../../assets/img/job-clip-answer.mp4" poster="../../assets/img/job-clip-answer.webp" controls muted loop playsinline preload="metadata" aria-label="Recording of a person typing an answer to a question the assistant could not answer"></video><figcaption>A new question, answered once</figcaption></figure><figure><video src="../../assets/img/job-clip-reuse.mp4" poster="../../assets/img/job-clip-reuse.webp" controls muted loop playsinline preload="metadata" aria-label="Recording of a second form being filled, including a saved answer"></video><figcaption>Next run: the saved answer goes in by itself</figcaption></figure><figure><video src="../../assets/img/job-clip-track.mp4" poster="../../assets/img/job-clip-track.webp" controls muted loop playsinline preload="metadata" aria-label="Recording of the job list being filtered"></video><figcaption>Every job, with its status and the reason</figcaption></figure></div></section>
+  
+  <section class="wrap shots gallery"><h2>Screenshots</h2><div><figure class="wide"><a href="../../assets/img/job-overview.webp"><img src="../../assets/img/job-overview.webp" alt="Dashboard with daily counts, run controls and a live log" width="1600" height="1000" loading="lazy"></a><figcaption>The overview, with daily caps and a live log.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-waiting.webp"><img src="../../assets/img/job-waiting.webp" alt="Dashboard listing two application tabs that need a person" width="1280" height="720" loading="lazy"></a><figcaption>Two applications waiting for a person.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-question.webp"><img src="../../assets/img/job-question.webp" alt="Filled application form with one open question left empty" width="1241" height="1004" loading="lazy"></a><figcaption>It leaves a question empty when it has no answer.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-answered.webp"><img src="../../assets/img/job-answered.webp" alt="The same form with the open question answered" width="1265" height="1004" loading="lazy"></a><figcaption>The same form on the next run, after the answer was saved.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-jobs.webp"><img src="../../assets/img/job-jobs.webp" alt="Table of job applications with status labels and reasons" width="1280" height="720" loading="lazy"></a><figcaption>The job list, including why a job was skipped.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-rules.webp"><img src="../../assets/img/job-rules.webp" alt="Settings that control when the assistant submits or stops" width="1600" height="1000" loading="lazy"></a><figcaption>Rules for when it may submit and when it must stop.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-search.webp"><img src="../../assets/img/job-search.webp" alt="Settings for job titles, locations and filters" width="1600" height="1000" loading="lazy"></a><figcaption>Job titles, places and what to skip.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/job-skills.webp"><img src="../../assets/img/job-skills.webp" alt="Settings listing years of experience for each skill" width="1600" height="1000" loading="lazy"></a><figcaption>Years per skill. Anything not listed counts as zero.</figcaption></figure></div></section>
+  <p class="wrap next"><a href="../sprintlens/"><span>Next</span><strong>SprintLens</strong></a></p>
+</article>
+</main>
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Hiring for a product or project role? Let's talk.</h2>
+    <dl><div><dt>Email</dt><dd><a href="mailto:ankush1611996@gmail.com">ankush1611996@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+917508126642">+91 75081 26642</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ankushtp">linkedin.com/in/ankushtp</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/AnkushRozra">github.com/AnkushRozra</a></dd></div></dl>
+    <p class="fine">Ankush Kumar, Mohali, India</p>
+  </div>
+</footer>
+</body>
+</html>

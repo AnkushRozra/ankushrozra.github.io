@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreetRewind | Ankush Kumar</title>
+<meta name="description" content="Turns ordinary 4-camera car footage into a Tesla-style 3D replay of the road.">
+<meta property="og:title" content="StreetRewind | Ankush Kumar">
+<meta property="og:description" content="Turns ordinary 4-camera car footage into a Tesla-style 3D replay of the road.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ankushrozra.github.io/projects/fsd-replay/">
+<meta property="og:image" content="https://ankushrozra.github.io/assets/img/fsd-hero.webp">
+<link rel="canonical" href="https://ankushrozra.github.io/projects/fsd-replay/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=8d1c0f8c">
+<script src="../../assets/fold.js?v=e2b778fb"></script>
+<script type="module" src="../../assets/project.js?v=1257c9bb"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="../../simple/">Ankush Kumar</a>
+  <a class="to-world" href="../../" data-fold="world"><span class="isle"><img src="../../world/miniature.webp" alt=""></span><span>Walk <i>through </i>my day</span></a>
+  <nav aria-label="Main">
+    <a href="../../simple/#experience">Experience</a>
+    <a href="../../simple/#built">Things I built</a>
+    <a class="button small" href="../../assets/Ankush-Kumar-Resume.pdf">Resume</a>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <header class="wrap project-head">
+    <p class="back"><a href="../">All projects</a></p>
+    <h1>StreetRewind</h1>
+    <p class="intro">Turns ordinary 4-camera car footage into a Tesla-style 3D replay of the road.</p>
+    <p class="code"><a class="icon" href="https://github.com/AnkushRozra/StreetRewind" aria-label="View the code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></p>
+  </header>
+  <div class="wrap film">
+    <video src="../../assets/img/fsd-hero.mp4" poster="../../assets/img/fsd-hero.webp" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Screen recording: four car cameras with detected vehicles, then the same traffic rebuilt in 3D and seen from several angles"></video>
+    <ol><li><button type="button" data-at="0"><strong>Four cameras go in</strong><span>Every vehicle and person is found and followed.</span></button></li><li><button type="button" data-at="5.2"><strong>A 3D road comes out</strong><span>Shapes first, then the right type and colour.</span></button></li><li><button type="button" data-at="16.3"><strong>Any angle</strong><span>Above, ahead or from the driver's seat.</span></button></li><li><button type="button" data-at="25.5"><strong>A busy junction</strong><span>Buses, trucks and people around the car.</span></button></li></ol>
+  </div>
+  
+  
+  <div class="wrap columns">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>A surround recorder saves four fisheye videos, tiled into one frame, with the speed and gear burned into the picture. It is hard to tell what was happening around the car. This project rebuilds the scene so you can watch it from any angle.</p>
+      <h2>What it does</h2>
+      <dl class="features"><div><dt>Detects and tracks traffic</dt><dd>Every car, truck, two-wheeler, pedestrian and animal is found in each camera and followed from frame to frame.</dd></div><div><dt>Names what it sees</dt><dd>A second model tags the vehicle type and body colour, including Indian traffic such as auto-rickshaws and tractors, by voting over each track's clearest crops.</dd></div><div><dt>Reads speed and gear</dt><dd>They are taken from the text burned into the video, so no connection to the car is needed.</dd></div><div><dt>Replays in 3D</dt><dd>The browser viewer has chase, top, side, front, dash and orbit cameras, next to the original footage.</dd></div></dl>
+      <h2>The cameras calibrate themselves</h2>
+      <p>Positions are only as good as the camera model, and there was no calibration rig. The lens and angle of each camera are worked out from the driving footage itself: anything fixed, like a tree or a kerb, has to move consistently with the car. The overlapping corners of the four views then settle the remaining values.</p>
+      <h2>Limits</h2>
+      <p>It replays recordings and does not run live or control a car. Lane markings in the 3D scene are cosmetic.</p>
+    </div>
+    <aside>
+      <h2>How it works</h2>
+      <ol><li>Split the four fisheye feeds</li><li>Detect, track and tag objects</li><li>Project them onto the road</li><li>Smooth and draw the 3D scene</li></ol>
+      <h2>Built with</h2>
+      <p>Python, YOLO11, ByteTrack, CLIP, OpenCV, three.js</p>
+      <p class="aside-note">Recorded on real drives. The 3D scene is built only from the four camera videos.</p>
+    </aside>
+  </div>
+  <section class="wrap reels landscape"><h2>More of the replay</h2><div><figure><video src="../../assets/img/fsd-clip-chase.mp4" poster="../../assets/img/fsd-clip-chase.webp" controls muted loop playsinline preload="metadata" aria-label="3D replay from behind the car as scooters and people pass"></video><figcaption>Scooters and people passing close to the car</figcaption></figure><figure><video src="../../assets/img/fsd-clip-orbit.mp4" poster="../../assets/img/fsd-clip-orbit.webp" controls muted loop playsinline preload="metadata" aria-label="3D replay circling the car at a junction"></video><figcaption>Circling the car at a junction</figcaption></figure><figure><video src="../../assets/img/fsd-clip-top.mp4" poster="../../assets/img/fsd-clip-top.webp" controls muted loop playsinline preload="metadata" aria-label="Top-down replay of traffic"></video><figcaption>The same road from above</figcaption></figure><figure><video src="../../assets/img/fsd-clip-dash.mp4" poster="../../assets/img/fsd-clip-dash.webp" controls muted loop playsinline preload="metadata" aria-label="3D replay from the driver's seat, following traffic"></video><figcaption>From the driver's seat</figcaption></figure></div></section>
+  
+  <section class="wrap shots gallery"><h2>Screenshots</h2><div><figure class="wide"><a href="../../assets/img/fsd-viewer.webp"><img src="../../assets/img/fsd-viewer.webp" alt="The viewer with the 3D scene on the left and four camera feeds with detection boxes on the right" width="1600" height="900" loading="lazy"></a><figcaption>The viewer. The 3D scene sits next to the footage it came from.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-feeds.webp"><img src="../../assets/img/fsd-feeds.webp" alt="Four fisheye camera feeds with boxes around cars and trucks" width="1600" height="900" loading="lazy"></a><figcaption>What the cameras saw, with each vehicle boxed and numbered.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-basic.webp"><img src="../../assets/img/fsd-basic.webp" alt="The same scene drawn with plain grey shapes" width="1600" height="900" loading="lazy"></a><figcaption>Basic mode: position and size only.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-junction.webp"><img src="../../assets/img/fsd-junction.webp" alt="3D scene of a bus, cars and people at a junction" width="1600" height="900" loading="lazy"></a><figcaption>Intermediate mode: vehicle type and colour added.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-chase.webp"><img src="../../assets/img/fsd-chase.webp" alt="3D view from behind the car in traffic" width="1280" height="720" loading="lazy"></a><figcaption>Chase view.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-front.webp"><img src="../../assets/img/fsd-front.webp" alt="3D view looking back at the car" width="1600" height="900" loading="lazy"></a><figcaption>Front view, looking back at the traffic behind.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-side.webp"><img src="../../assets/img/fsd-side.webp" alt="3D side view with trucks beside the car" width="1600" height="900" loading="lazy"></a><figcaption>Side view, with two trucks alongside.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-top.webp"><img src="../../assets/img/fsd-top.webp" alt="Top-down view of the traffic" width="1600" height="900" loading="lazy"></a><figcaption>Top view.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-orbit.webp"><img src="../../assets/img/fsd-orbit.webp" alt="3D view from an angle above the traffic" width="1600" height="900" loading="lazy"></a><figcaption>Orbit view.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/fsd-grid.webp"><img src="../../assets/img/fsd-grid.webp" alt="Viewer with a green one-metre grid drawn over the camera feeds" width="1600" height="900" loading="lazy"></a><figcaption>The calibration check: a one-metre grid should lie flat on the road in every camera.</figcaption></figure></div></section>
+  <p class="wrap next"><a href="../nexusai/"><span>Next</span><strong>NexusAI</strong></a></p>
+</article>
+</main>
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Hiring for a product or project role? Let's talk.</h2>
+    <dl><div><dt>Email</dt><dd><a href="mailto:ankush1611996@gmail.com">ankush1611996@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+917508126642">+91 75081 26642</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ankushtp">linkedin.com/in/ankushtp</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/AnkushRozra">github.com/AnkushRozra</a></dd></div></dl>
+    <p class="fine">Ankush Kumar, Mohali, India</p>
+  </div>
+</footer>
+</body>
+</html>

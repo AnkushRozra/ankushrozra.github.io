@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexusAI | Ankush Kumar</title>
+<meta name="description" content="A chatbot platform that learns a business's website, answers visitors and captures leads.">
+<meta property="og:title" content="NexusAI | Ankush Kumar">
+<meta property="og:description" content="A chatbot platform that learns a business's website, answers visitors and captures leads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ankushrozra.github.io/projects/nexusai/">
+<meta property="og:image" content="https://ankushrozra.github.io/assets/img/nexus-hero.webp">
+<link rel="canonical" href="https://ankushrozra.github.io/projects/nexusai/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=8d1c0f8c">
+<script src="../../assets/fold.js?v=e2b778fb"></script>
+<script type="module" src="../../assets/project.js?v=1257c9bb"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="../../simple/">Ankush Kumar</a>
+  <a class="to-world" href="../../" data-fold="world"><span class="isle"><img src="../../world/miniature.webp" alt=""></span><span>Walk <i>through </i>my day</span></a>
+  <nav aria-label="Main">
+    <a href="../../simple/#experience">Experience</a>
+    <a href="../../simple/#built">Things I built</a>
+    <a class="button small" href="../../assets/Ankush-Kumar-Resume.pdf">Resume</a>
+  </nav>
+</header>
+<main id="main">
+
+<article class="project">
+  <header class="wrap project-head">
+    <p class="back"><a href="../">All projects</a></p>
+    <h1>NexusAI</h1>
+    <p class="intro">A chatbot platform that learns a business's website, answers visitors and captures leads.</p>
+    
+  </header>
+  <div class="wrap film">
+    <video src="../../assets/img/nexus-hero.mp4" poster="../../assets/img/nexus-hero.webp" width="1280" height="800" controls muted loop playsinline preload="metadata" aria-label="Screen recording: NexusAI reads a clinic website, answers a visitor, offers a booking and shows the owner an unanswered question"></video>
+    <ol><li><button type="button" data-at="0"><strong>Enter a website</strong><span>It finds the logo, brand colour and pages.</span></button></li><li><button type="button" data-at="9"><strong>Visitors ask</strong><span>Answers come from the site's own content.</span></button></li><li><button type="button" data-at="19.5"><strong>Visitors book</strong><span>The calendar opens inside the chat.</span></button></li><li><button type="button" data-at="28.5"><strong>The owner improves it</strong><span>Unanswered questions arrive with a suggested fix.</span></button></li></ol>
+  </div>
+  
+  
+  <div class="wrap columns">
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Most website chatbots need scripted flows or give vague answers. NexusAI crawls the site, answers from that content, and gives the owner a dashboard showing what visitors asked and what the bot could not answer.</p>
+      <h2>What it does</h2>
+      <dl class="features"><div><dt>Trains from a URL</dt><dd>Web pages, PDFs, documents and exact question-and-answer pairs all become sources the agent can answer from.</dd></div><div><dt>Does more than answer</dt><dd>Add-ons handle lead capture, calendar booking, smart links, quick replies and handing the chat to a person.</dd></div><div><dt>Shows its gaps</dt><dd>Questions the agent could not answer appear in Insights with a suggested fix.</dd></div><div><dt>Works in several places</dt><dd>Website widget, hosted help page, email inbox, developer API and a WordPress plugin.</dd></div></dl>
+      <h2>Rules belong in code, not in the prompt</h2>
+      <p>An instruction the model follows nine times out of ten is not reliable enough for a booking or a lead. The project's rule is that when behaviour leaks, the fix is code. Add-ons are chosen by fixed eligibility checks, with no language model in that decision.</p>
+      
+    </div>
+    <aside>
+      <h2>How it works</h2>
+      <ol><li>Crawl the site</li><li>Split and embed content</li><li>Find relevant passages</li><li>Generate the answer</li><li>Run eligible add-ons</li></ol>
+      <h2>Built with</h2>
+      <p>Node.js, Next.js, PostgreSQL + pgvector, OpenAI API, Socket.IO, Docker</p>
+      <p class="aside-note">Recorded with a made-up vet clinic. The setup, answers and insights are the product working for real. The visitor history, leads and contacts are sample data.</p>
+    </aside>
+  </div>
+  <section class="wrap reels"><h2>On a phone</h2><div><figure><video src="../../assets/img/nexus-phone-help.mp4" poster="../../assets/img/nexus-phone-help.webp" controls muted loop playsinline preload="metadata" aria-label="Phone recording of a visitor asking about a dog that ate grapes"></video><figcaption>An urgent question</figcaption></figure><figure><video src="../../assets/img/nexus-phone-booking.mp4" poster="../../assets/img/nexus-phone-booking.webp" controls muted loop playsinline preload="metadata" aria-label="Phone recording of a visitor asking a price and choosing a time"></video><figcaption>From price to booking</figcaption></figure><figure><video src="../../assets/img/nexus-phone-lead.mp4" poster="../../assets/img/nexus-phone-lead.webp" controls muted loop playsinline preload="metadata" aria-label="Phone recording of a visitor asking to pay in instalments and leaving their name and email"></video><figcaption>No answer on the site, so it offers a call</figcaption></figure></div></section>
+  
+  <section class="wrap shots gallery"><h2>Screenshots</h2><div><figure class="wide"><a href="../../assets/img/nexus-answer.webp"><img src="../../assets/img/nexus-answer.webp" alt="Chat window on a clinic website answering when a puppy needs its first vaccines" width="1600" height="1000" loading="lazy"></a><figcaption>The answer comes from the clinic's own vaccinations page, with follow-up questions to tap.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-insight.webp"><img src="../../assets/img/nexus-insight.webp" alt="Insight panel for a question about boarding, with a suggested page and drafted text" width="1600" height="1000" loading="lazy"></a><figcaption>A question the site could not answer, with a suggested page and draft text for the owner to check.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-booking.webp"><img src="../../assets/img/nexus-booking.webp" alt="Chat window showing time slots and a name and email form" width="1600" height="1000" loading="lazy"></a><figcaption>Asking for a visit opens the booking calendar inside the chat.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-dashboard.webp"><img src="../../assets/img/nexus-dashboard.webp" alt="Dashboard with totals and a chart of chats per day" width="1600" height="1000" loading="lazy"></a><figcaption>The owner's overview.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-chats.webp"><img src="../../assets/img/nexus-chats.webp" alt="Inbox with a conversation about dental cleaning open" width="1600" height="1000" loading="lazy"></a><figcaption>Every conversation, readable in one inbox.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-leads.webp"><img src="../../assets/img/nexus-leads.webp" alt="List of leads with status labels" width="1600" height="1000" loading="lazy"></a><figcaption>People who left their details, with a status for follow-up.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-customize.webp"><img src="../../assets/img/nexus-customize.webp" alt="Customisation screen with colour and theme settings beside a live preview" width="1440" height="900" loading="lazy"></a><figcaption>Name, logo, colour and theme, with a live preview.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-addons.webp"><img src="../../assets/img/nexus-addons.webp" alt="Add-ons page with switches for lead capture, handoff, booking and more" width="1600" height="1000" loading="lazy"></a><figcaption>Add-ons are switched on one by one.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-sources.webp"><img src="../../assets/img/nexus-sources.webp" alt="Website sources window showing eight pages found and selected" width="1600" height="1000" loading="lazy"></a><figcaption>The pages it found, and which ones to learn from.</figcaption></figure>
+<figure class="wide"><a href="../../assets/img/nexus-channels.webp"><img src="../../assets/img/nexus-channels.webp" alt="Channels page with website widget, developer API, email and help page" width="1600" height="1000" loading="lazy"></a><figcaption>The same agent can work in four places.</figcaption></figure></div></section>
+  <p class="wrap next"><a href="../auto-insta/"><span>Next</span><strong>ShopToReel</strong></a></p>
+</article>
+</main>
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Hiring for a product or project role? Let's talk.</h2>
+    <dl><div><dt>Email</dt><dd><a href="mailto:ankush1611996@gmail.com">ankush1611996@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+917508126642">+91 75081 26642</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ankushtp">linkedin.com/in/ankushtp</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/AnkushRozra">github.com/AnkushRozra</a></dd></div></dl>
+    <p class="fine">Ankush Kumar, Mohali, India</p>
+  </div>
+</footer>
+</body>
+</html>
