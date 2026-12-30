@@ -320,3 +320,4 @@ aside p { margin-top: .6rem; }
   * { transition: none !important; animation: none !important; }
 }
 @media print { .top nav, .net { display: none; } }
+@media (min-width: 801px) and (max-width: 900px) { .net-map { gap: 1.1rem; } }

@@ -1,6 +1,6 @@
 // Ask me anything: my own chatbot, NexusAI (https://rozra.in), inside the day.
 // talk(): the little 3D me turns round and answers. live(): NexusAI in my projects is the real product, not a recording.
-// plain(): the same chat on the page without 3D. Only the public website key is here; NexusAI refuses it on other websites.
+// plain(): the same chat on the page without 3D. simple(): the chat in the simple version. Only the public website key is here; NexusAI refuses it on other websites.
 const HOST = "https://api.rozra.in", KEY = "wk_ca5f75c7aed484032a3b8f318df069520dd416e44c4d00ab";
 const mail = document.querySelector('a[href^="mailto:"]')?.getAttribute("href") ?? "mailto:ankush1611996@gmail.com";
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -94,22 +94,23 @@ function act(w, now) {
 function talk(w) {
   const tag = el(`<button type="button" class="talk-tag">Ask me anything</button>`), root = document.documentElement;
   const stage = el(`<div class="talk" role="dialog" aria-label="Ask Ankush" hidden>
-    <div class="talk-bubble"><p class="talk-q"></p><p class="ask-text"></p></div>
+    <div class="talk-bubble"><p class="talk-q"></p><div class="talk-scroll"><p class="ask-text"></p></div></div>
     <p class="vh" aria-live="polite"></p>
     <div class="talk-foot"></div></div>`);
   document.body.append(tag, stage);
-  const bubble = $(".talk-bubble", stage), text = $(".ask-text", stage), said = $(".talk-q", stage), live = $(".vh", stage), foot = $(".talk-foot", stage);
+  const bubble = $(".talk-bubble", stage), scroll = $(".talk-scroll", stage), more = () => scroll.classList.toggle("more", scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop > 6), text = $(".ask-text", stage), said = $(".talk-q", stage), live = $(".vh", stage), foot = $(".talk-foot", stage);
   const day = $(".day"), back = el(`<button type="button" class="ask-back">Back to my day</button>`);
   let left = [...asks], open = false, waving;
 
   const intro = $(".intro .line"), invite = el(`<button type="button" class="line">Ask me anything</button>`); intro.replaceWith(invite);
+  scroll.addEventListener("scroll", more, { passive: true }); new ResizeObserver(more).observe(scroll); new ResizeObserver(more).observe(text);
   const HELLO = "Hi, I'm Ankush, as an AI. I built this chatbot myself, and it knows my work. Ask me anything.";
   const form = composer(async (q) => {
     clearTimeout(waving); left = left.filter((x) => x !== q); form.setChips(left);
     said.textContent = q; bubble.classList.remove("long"); text.innerHTML = DOTS; $(".ask-mail", bubble)?.remove(); w.pose = "think";
-    const a = await ask(q, (t) => { w.pose = "talk"; text.textContent = t; bubble.classList.toggle("long", t.length > 240); bubble.scrollTop = bubble.scrollHeight; });
+    const a = await ask(q, (t) => { w.pose = "talk"; text.textContent = t; bubble.classList.toggle("long", t.length > 240); scroll.scrollTop = scroll.scrollHeight; });
     text.textContent = live.textContent = a; bubble.classList.toggle("long", a.length > 240); if (wantsMail(a)) bubble.append(mailButton());
-    bubble.scrollTop = 0; w.pose = "";
+    scroll.scrollTop = 0; w.pose = "";
   });
   const bar = el(`<div class="talk-bar"></div>`); bar.append(el(CREDIT), back); foot.append(form, bar);
 
@@ -197,7 +198,21 @@ function plain() {
   s.append(composer((q) => answer(q))); $(".intro").after(s);
 }
 
-if (document.documentElement.classList.contains("live")) {
+// The simple version: a conversation beside a small portrait of me (the section itself is in build.mjs).
+function simple(s) {
+  const log = $(".chat-log", s), { line, answer } = chat(log);
+  line("me", "Hi, I'm Ankush, as an AI. I know my work history, skills and projects. What would you like to know?");
+  let left = [...asks];
+  const form = composer(async (q) => {
+    left = left.filter((x) => x !== q); form.setChips(left);
+    await answer(q, () => s.classList.add("talking")); s.classList.remove("talking");
+  });
+  log.after(form);
+  document.addEventListener("click", (e) => { if (e.target.closest('a[href="#ask"]') && matchMedia("(pointer: fine)").matches) form.input.focus({ preventScroll: true }); });
+}
+
+if ($("#ask")) simple($("#ask"));
+else if (document.documentElement.classList.contains("live")) {
   withWorld((w) => { const a = talk(w), b = live(w); w.tick = (now) => { a(now); b(); }; });
   $("#scene").addEventListener("webglcontextlost", () => setTimeout(plain));
 } else plain();

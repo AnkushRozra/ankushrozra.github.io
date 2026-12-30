@@ -56,7 +56,7 @@ const links = () =>
 
 const githubMark = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
 
-function page({ root, title, description, image, path, body, script }) {
+function page({ root, title, description, image, path, body, script, ask }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -72,7 +72,7 @@ ${site.url ? `<meta property="og:url" content="${site.url}/${path}">${image ? `\
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
-<link rel="stylesheet" href="${root}${CSS}">\n<script src="${root}${FOLD_JS}"></script>${script ? `\n<script type="module" src="${root}${script}"></script>` : ""}
+<link rel="stylesheet" href="${root}${CSS}">\n<script src="${root}${FOLD_JS}"></script>${script ? `\n<script type="module" src="${root}${script}"></script>` : ""}${ask ? `\n<link rel="stylesheet" href="${root}${versioned("world/ask.css")}">\n<script type="module" src="${root}${versioned("world/ask.js")}"></script>` : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -154,19 +154,30 @@ const card = (p, root, base) => `    <li><a href="${base}${p.slug}/">
     </a></li>`;
 const SHOWN = 4; // resume points shown before "More from this role"
 
+// The little person from the 3D day, drawn flat. world/ask.js makes me talk.
+const portrait = `<svg viewBox="30 24 140 176" aria-hidden="true"><rect x="38" y="136" width="124" height="100" rx="52" fill="#c6f26b"/><ellipse cx="100" cy="86" rx="52" ry="54" fill="#8d5a3b"/><path d="M45 84C38 14 162 14 155 84C146 58 120 54 96 56C74 58 54 62 45 84Z" fill="#1c1512"/><g class="eyes" fill="#1c1512"><ellipse cx="80" cy="90" rx="6" ry="7"/><ellipse cx="120" cy="90" rx="6" ry="7"/></g><path class="shut" d="M86.9 106.8A14 14 0 0 0 113.1 106.8" fill="none" stroke="#5a2a1c" stroke-width="4.5" stroke-linecap="round"/><ellipse class="open" cx="100" cy="113" rx="11" ry="9" fill="#5a2a1c"/></svg>`;
 const home = `
 <section class="hero wrap">
   <div>
     <p class="role">${esc(person.title)}</p>
     <h1>${esc(person.headline)}</h1>
     <p class="intro">${esc(person.intro)}</p>
-    <p class="actions"><a class="button" href="${mail}">Email me</a><a class="button ghost" href="${person.linkedin}">LinkedIn</a><a class="button ghost" href="${site.github}">GitHub</a><a class="button ghost" href="../${RESUME}">Download resume</a></p>
+    <p class="actions"><a class="button" href="${mail}">Email me</a><a class="button ghost" href="#ask">Ask me anything</a><a class="button ghost" href="${person.linkedin}">LinkedIn</a><a class="button ghost" href="${site.github}">GitHub</a><a class="button ghost" href="../${RESUME}">Download resume</a></p>
   </div>
   ${skillNetwork()}
 </section>
 
 <section class="wrap" aria-label="At a glance">
   <dl class="snapshot">${snapshot.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+</section>
+
+<section id="ask" class="wrap ask-simple">
+  <div class="ask-who">
+    <div><h2>Ask me anything</h2>
+    <p>This is an AI version of me. I built the chatbot too: <a href="../projects/nexusai/">NexusAI</a></p></div>
+    ${portrait}
+  </div>
+  <div class="ask-chat"><div class="chat-log" role="log" aria-label="Conversation" tabindex="0"></div><noscript>The chat needs JavaScript. You can <a href="${mail}">email me</a> instead.</noscript></div>
 </section>
 
 <section id="experience" class="wrap block">
@@ -245,7 +256,7 @@ writeFileSync("index.html", readFileSync("content/world.html", "utf8").replace(/
 
 mkdirSync("simple", { recursive: true });
 writeFileSync("simple/index.html", page({
-  root: "../", path: "simple/", title: `${person.name}, ${person.title}`, description: person.intro, image: cover, body: home, script: HOME_JS,
+  root: "../", path: "simple/", title: `${person.name}, ${person.title}`, description: person.intro, image: cover, body: home, script: HOME_JS, ask: true,
 }));
 
 // ------------------------------------------------------------ packages page
