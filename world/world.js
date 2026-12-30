@@ -10,6 +10,7 @@ try { gl = new T.WebGLRenderer({ canvas, antialias: true }); } catch { /* plain 
 if (gl) start(); else window.fold?.ready();
 
 function start() {
+const world = window.world = { busy: false }; // what the chat (ask.js) uses
 document.documentElement.classList.add("live");
 const rand = ((s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9 | 0) >>> 0) / 4294967296)(7);
 const lerp = T.MathUtils.lerp, clamp = T.MathUtils.clamp;
@@ -270,18 +271,20 @@ function newDay() {
   if (still) { u = day[0].u; hour = day[0].t; return; }
   dawn = true; spinTo = Math.round(spin / TURN) * TURN; show(-2);
 }
+const playDemo = () => { film.src = file(projects[shown], "mp4"); if (!still) film.play().catch(() => {}); follow(); };
 function feature(i) { // bring one screen forward, big enough to read
   if (shown >= 0) { const g = shots[shown], f = g.position.clone(), s = g.scale.x; tween(450, (t) => { g.position.lerpVectors(f, g.userData.at, ease(t)); g.scale.setScalar(lerp(s, 1, ease(t))); }); }
   shown = i === shown ? -1 : i;
   document.querySelectorAll("#shelf button").forEach((b, k) => b.setAttribute("aria-pressed", k === shown));
-  $("#feature").hidden = shown < 0; pane.visible = false; film.pause(); if (shown < 0) return;
+  $("#feature").hidden = shown < 0; pane.visible = false; film.pause(); if (shown < 0) return world.onFeature?.(null);
   const shelf = $("#shelf"), tab = shelf.children[shown]; shelf.scrollTo({ left: tab.offsetLeft - (shelf.clientWidth - tab.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
   const g = shots[shown], f = g.position.clone(), s = g.scale.x, big = new T.Vector3(.25, 2.95, .35); tween(650, (t) => { g.position.lerpVectors(f, big, ease(t)); g.scale.setScalar(lerp(s, 3.1, ease(t))); });
   const p = projects[shown]; $("#feature p").textContent = p.text; $("#feature a").href = p.href; $("#feature a").textContent = "Open " + p.name;
   const { steps, drawn: art } = demos[p.name]; step = -1; $(".drawn").hidden = !art;
   $(".steps").replaceChildren(...steps.map(([t, title, text]) => { const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("span"); b.type = "button"; b.textContent = title; s.textContent = text; b.onclick = () => { film.currentTime = t + .05; film.play().catch(() => {}); }; li.append(b, s); return li; }));
   $("#feature").parentNode.classList.toggle("last", shown === projects.length - 1);
-  film.src = file(p, "mp4"); if (!still) film.play().catch(() => {}); follow();
+  follow(); world.onFeature?.(p.name); if (world.live === p.name) return; // running for real, see ask.js
+  playDemo();
 }
 projects.forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = p.name; b.setAttribute("aria-pressed", false); b.onclick = () => feature(i); $("#shelf").append(b); });
 const night = new T.PointLight("#ffcf8a", 0, 11, 1.4); night.position.set(.6, 3.4, 1.6); home.add(night);
@@ -403,7 +406,7 @@ $("#copy").onclick = async (e) => {
   try { await navigator.clipboard.writeText(mail); b.textContent = "Copied"; } catch { b.textContent = mail; }
   setTimeout(() => { b.textContent = "Copy email address"; }, 2500);
 };
-addEventListener("keydown", (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k > 0 && stop === 5) closing(); else if (k) goTo(end ? 5 : stop + k); if (e.key === "Escape") goTo(-1); });
+addEventListener("keydown", (e) => { if (world.busy || e.altKey || e.ctrlKey || e.metaKey || e.target.matches?.("input, textarea")) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k > 0 && stop === 5) closing(); else if (k) goTo(end ? 5 : stop + k); if (e.key === "Escape") goTo(-1); });
 
 // Scrolling fills a border around the button that comes next, then presses it. So nobody
 // scrolls past a room before its problem is solved.
@@ -419,14 +422,14 @@ const nextButton = () => {
 };
 function scrolled(px) {
   const b = nextButton(), now = performance.now();
-  if (dawn || now < rest || (stop >= 0 && !ready) || (b?.disabled && px > 0)) return;
+  if (world.busy || dawn || now < rest || (stop >= 0 && !ready) || (b?.disabled && px > 0)) return;
   if (!b && px > 0) return; // the last project: the end of the day
   fill += clamp(px, -140, 140) / (stop === 0 ? 1100 : 650);
   if (stop === 0 && fill > 0) showYear(Math.min(4, Math.floor(fill * 5)));
   if (fill >= 1) { fill = 0; rest = now + 700; b.click(); }
   else if (fill < -.4) { fill = 0; rest = now + 700; if (end) goTo(5); else if (stop === 5 && shown > 0) feature(shown - 1); else goTo(stop - 1); }
 }
-const ownScroll = (e) => { const s = e.target.closest?.("section"); return s && s.scrollHeight > s.clientHeight + 2; }; // a panel that scrolls by itself
+const ownScroll = (e) => { const s = e.target.closest?.("section, .live-log"); return s && (s.matches(".live-log") || s.scrollHeight > s.clientHeight + 2); }; // a panel that scrolls by itself
 addEventListener("wheel", (e) => { if (!ownScroll(e) && !e.ctrlKey) scrolled(e.deltaY * (e.deltaMode ? 30 : 1)); }, { passive: true });
 let touch;
 addEventListener("touchstart", (e) => { touch = e.touches.length === 1 && !ownScroll(e) && !e.target.closest("#shelf, #day") ? e.touches[0].clientY : undefined; }, { passive: true });
@@ -523,7 +526,7 @@ function frame(now) {
   walk.getPointAt(u, p3); const [ex, ez, ef] = room0.enter, wx = ex - p3.x, wz = ez - p3.z; p3.x += wx * inside; p3.z += wz * inside; p3.y = .05 + .2 * Math.min(1, inside * 3);
   me.g.position.copy(p3);
   const dir = walk.getTangentAt(u), want = stepping ? Math.atan2(wx, wz) + (wants ? 0 : Math.PI) : inside > 0 ? ef : moving ? Math.atan2(dir.x * Math.sign(far), dir.z * Math.sign(far)) : goal.turn;
-  facing += Math.atan2(Math.sin(want - facing), Math.cos(want - facing)) * Math.min(1, dt * 9); me.g.rotation.y = facing;
+  facing += Math.atan2(Math.sin((world.face ?? want) - facing), Math.cos((world.face ?? want) - facing)) * Math.min(1, dt * 9); me.g.rotation.y = facing;
   const step = (moving || stepping) && !still ? Math.sin(now * .013) * .65 : 0;
   me.legs[0].rotation.x = step; me.legs[1].rotation.x = -step; me.arms[0].rotation.x = -step * .8; me.arms[1].rotation.x = step * .8; me.top.position.y = .55 + Math.abs(step) * .06;
 
@@ -541,15 +544,17 @@ function frame(now) {
 
   // On the overview the island turns by itself, about once every 80 seconds. It waits while
   // someone drags it or points at a place, so that place can be clicked.
-  if (opening === 1 && stop < 0 && !still && !dawn && !drag && !over && !$("#signs button:hover")) spinTo += dt * TURN / 80;
+  if (opening === 1 && stop < 0 && !world.busy && !still && !dawn && !drag && !over && !$("#signs button:hover")) spinTo += dt * TURN / 80;
 
   if (shown >= 0) follow();
 
+  world.tick?.(now);
+
   // Camera
-  const w = innerWidth, h = innerHeight, low = h <= 500 && w > h, narrow = w <= 800 && !low, v = stop < 0 ? wide : shown >= 0 ? close : day[stop], k = still ? 1 : 1 - Math.exp(-dt * 2.6);
+  const w = innerWidth, h = innerHeight, low = h <= 500 && w > h, narrow = w <= 800 && !low, far0 = stop < 0 && !world.focus, v = world.focus ?? (stop < 0 ? wide : shown >= 0 ? close : day[stop]), k = still ? 1 : 1 - Math.exp(-dt * 2.6);
   view.look.lerp(p3.set(...v.look), k);
-  const room = narrow ? w : low ? w - spot.side : w - (stop < 0 ? 510 : 420), fit = stop < 0 ? (narrow ? 20 : 21.3) : v.size * 1.12; // half the width that must stay visible
-  const free = narrow ? spot.bottom - spot.top : h, need = Math.max((stop < 0 ? (narrow ? 11.5 : 15) : v.tall ?? v.size) * h / free, fit * h / room);
+  const room = narrow ? w : low && !v.full ? w - spot.side : w - (v.panel ?? (far0 ? 510 : 420)), fit = v.fit ?? (far0 ? (narrow ? 20 : 21.3) : v.size * 1.12); // half the width that must stay visible
+  const free = narrow && !v.full ? spot.bottom - spot.top : h, need = Math.max((far0 ? (narrow ? 11.5 : 15) : v.tall ?? v.size) * h / free, fit * h / room);
   view.size = placed ? view.size + (need - view.size) * k : need; placed = true; spin += (spinTo - spin) * (still ? 1 : 1 - Math.exp(-dt * (dawn ? 3 : 8)));
   let o = 1;
   if (opening !== 1) {
@@ -559,7 +564,7 @@ function frame(now) {
   }
   const s = view.size, a = w / h; Object.assign(cam, { left: -s * a, right: s * a, top: s, bottom: -s });
   cam.position.copy(iso).applyAxisAngle(T.Object3D.DEFAULT_UP, spin).multiplyScalar(70).add(view.look); cam.lookAt(view.look);
-  if (narrow) { const y = h / 2 - (spot.top + spot.bottom) / 2; spot.y = spot.y === null ? y : lerp(spot.y, y, k); cam.setViewOffset(w, h, 0, spot.y * o, w, h); } else cam.setViewOffset(w, h, -(w - room) / 2 * o, 18 * o, w, h);
+  if (narrow) { const y = v.full ? 0 : h / 2 - (spot.top + spot.bottom) / 2; spot.y = spot.y === null ? y : lerp(spot.y, y, k); cam.setViewOffset(w, h, 0, spot.y * o, w, h); } else cam.setViewOffset(w, h, -(w - room) / 2 * o, 18 * o, w, h);
   sun.position.applyAxisAngle(T.Object3D.DEFAULT_UP, spin); // the light stays with the viewer
   const cx = cam.position.x - view.look.x, cz = cam.position.z - view.look.z;
   for (const g of walls) { g.far.scale.y = sink(cz); g.left.scale.y = sink(cx); }
@@ -578,7 +583,13 @@ function frame(now) {
 }
 // If the graphics card gives up, fall back to the plain page instead of a blank one.
 canvas.addEventListener("webglcontextlost", () => { gl.setAnimationLoop(null); root.classList.remove("live"); });
-showYear(0); goTo(-1);
+{ // a face, because people talk to it
+  [-.095, .095].forEach((x) => ball(.034, "#1c1512", x, 1.15, .25, me.top));
+  world.mouth = put(new T.TorusGeometry(.075, .016, 8, 16, Math.PI), "#5a2a1c", 0, 1.07, .252, me.top); world.mouth.rotation.z = Math.PI;
+}
+Object.assign(world, { T, cam, me, idea, tower, projects, shots, playDemo, turn: (r) => { spinTo = spin + Math.atan2(Math.sin(r - spin), Math.cos(r - spin)); } });
+Object.defineProperties(world, { stop: { get: () => stop }, end: { get: () => end }, shown: { get: () => shown }, spin: { get: () => spin }, dawn: { get: () => dawn }, open: { get: () => opening === 1 } });
+showYear(0); goTo(-1); dispatchEvent(new Event("world"));
 // Opening: the loading miniature turns until everything is here, then the camera zooms in from
 // exactly that size and angle.
 morning = remember();

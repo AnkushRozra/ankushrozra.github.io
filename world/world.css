@@ -98,7 +98,7 @@ section > * + * { margin-top: .85rem; }
 @media (prefers-reduced-motion: reduce) { .sunrise::before { transition: none; } }
 .day { display: none; }
 
-html:not(.live) :is(button, .checks, .world, #standup, #planning, #building) { display: none; }
+html:not(.live) :is(button:not(.ask-plain button), .checks, .world, #standup, #planning, #building) { display: none; }
 
 /* With the world */
 .live header { pointer-events: none; }
@@ -188,7 +188,7 @@ html:not(.live) :is(button, .checks, .world, #standup, #planning, #building) { d
 
 /* Phones: a small card, so the island and the rooms stay in view */
 @media (max-width: 800px), (max-height: 500px) and (orientation: landscape) {
-  .live section, .live .intro { padding: .85rem 1rem; font-size: .9rem; line-height: 1.4; border-radius: 18px; max-height: 46dvh; }
+  .live section, .live .intro { padding: .85rem 1rem; font-size: .9rem; line-height: 1.4; border-radius: 18px; max-height: 46dvh; overflow-x: hidden; }
   .live section > * + * { margin-top: .4rem; }
   .live .intro h1, .live .end h2 { font-size: 1.5rem; }
   .live section h2 { font-size: 1.15rem; }
@@ -231,3 +231,9 @@ html:not(.live) :is(button, .checks, .world, #standup, #planning, #building) { d
 }
 .live main .connect :is(.go, .line) { width: 100%; }
 @media (max-width: 800px) and (max-height: 620px) { .live section:has(#release:not(:empty)) > p:not([class]) { display: none; } }
+/* Short laptop windows: a project's panel keeps clear of the header and the day bar */
+@media (min-width: 801px) and (max-height: 760px) {
+  .live section:has(#feature:not([hidden])) :is(.time, h2), .live section:has(#feature:not([hidden])):not(.last) > .row, .live section.last #feature:not([hidden]) .drawn { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) { .live #signs { display: none; } }
+@media (min-width: 801px) and (max-height: 700px) { .live section.last #feature:not([hidden]) .steps li:not(.now) { display: none; } }

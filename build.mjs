@@ -239,7 +239,7 @@ const fields = {
   demos: JSON.stringify(Object.fromEntries(projects.map((p) => [p.name, { drawn: !p.hero, steps: demoSteps[p.name] ?? p.hero.chapters.map(([, title, text], i) => [p.name === "ApplyMate" ? [0, 3.4, 8.6, 13.8][i] : i * 5.2, title, text]) }]))).replace(/</g, "\\u003c"),
   mail,
   whatsapp,
-  css: versioned("world/world.css"), js: versioned("world/world.js"), fold: FOLD_JS, mini: MINI, resume: RESUME, downloads: num(milestone),
+  css: versioned("world/world.css"), js: versioned("world/world.js"), ask: versioned("world/ask.js"), askCss: versioned("world/ask.css"), fold: FOLD_JS, mini: MINI, resume: RESUME, downloads: num(milestone),
 };
 writeFileSync("index.html", readFileSync("content/world.html", "utf8").replace(/\r\n/g, "\n").replace(/\{\{(\w+)\}\}/g, (_, k) => fields[k]));
 
