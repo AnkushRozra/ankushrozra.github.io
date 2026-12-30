@@ -13,3 +13,4 @@
 .t1-bar .ask-back:hover { background: #c6f26b; }
 @media (max-width: 800px) { .t1-bubble { font-size: 1.02rem; padding: .9rem 1.1rem; } }
 #signs button:first-child { display: none; } /* I stand there, with my own label */
+.t1-bubble.long { max-width: min(46rem, 100% - 1.5rem); font-size: 1.02rem; line-height: 1.4; }

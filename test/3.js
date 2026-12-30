@@ -16,11 +16,11 @@ withWorld((w) => {
   const at = (n) => [...steps.children].forEach((li, k) => { li.classList.toggle("on", k <= n); li.classList.toggle("now", k === n); });
   let left = [...asks].sort((a) => a.includes("chatbot") ? -1 : 0);
   const form = composer(async (q) => {
-    left = left.filter((x) => x !== q); form.setChips(left.slice(0, 2)); line("you", q); const p = line("me", ""), t0 = performance.now(); let first;
+    left = left.filter((x) => x !== q); form.setChips(left.slice(0, 2)); line("you", q); const p = line("me", ""); let first = false;
     p.innerHTML = '<span class="ask-dots"><i></i><i></i><i></i></span>'; at(0); took.textContent = "Working on it."; connect().then(() => { if (!first) at(1); }, () => {});
-    const a = await ask(q, (t) => { first ??= performance.now() - t0; at(2); p.textContent = t; log.scrollTop = log.scrollHeight; });
+    const a = await ask(q, (t) => { first = true; at(2); p.textContent = t; log.scrollTop = log.scrollHeight; });
     p.textContent = a; if (wantsMail(a)) p.after(mailButton());
-    log.scrollTop = log.scrollHeight; at(first ? 3 : -1); took.textContent = first ? `First words after ${(first / 1000).toFixed(1)} seconds.` : "";
+    log.scrollTo({ top: p.parentNode.offsetTop - log.offsetTop - 12, behavior: "smooth" }); at(first ? 3 : -1); took.textContent = first ? "Answered from this site. Try another." : "";
   }, { chips: left.slice(0, 2) });
   const panel = el(`<div class="t3-panel"></div>`); panel.append(form, steps, took); $("#feature > p").after(panel);
 

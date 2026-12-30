@@ -16,9 +16,9 @@ withWorld((w) => {
   const HELLO = "Hi, I'm Ankush, as an AI. I built this chatbot myself, and it knows my work. Ask me anything.";
   const form = composer(async (q) => {
     clearTimeout(waving); left = left.filter((x) => x !== q); form.setChips(left);
-    said.textContent = q; text.innerHTML = '<span class="ask-dots"><i></i><i></i><i></i></span>'; $(".ask-mail", bubble)?.remove(); w.pose = "think";
-    const a = await ask(q, (t) => { w.pose = "talk"; text.textContent = t; bubble.scrollTop = bubble.scrollHeight; });
-    text.textContent = live.textContent = a; if (wantsMail(a)) bubble.append(mailButton());
+    said.textContent = q; bubble.classList.remove("long"); text.innerHTML = '<span class="ask-dots"><i></i><i></i><i></i></span>'; $(".ask-mail", bubble)?.remove(); w.pose = "think";
+    const a = await ask(q, (t) => { w.pose = "talk"; text.textContent = t; bubble.classList.toggle("long", t.length > 240); bubble.scrollTop = bubble.scrollHeight; });
+    text.textContent = live.textContent = a; bubble.classList.toggle("long", a.length > 240); if (wantsMail(a)) bubble.append(mailButton());
     bubble.scrollTop = 0; w.pose = "";
   });
   const bar = el(`<div class="t1-bar"></div>`); bar.append(el(CREDIT), back); foot.append(form, bar);
