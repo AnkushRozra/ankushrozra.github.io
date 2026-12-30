@@ -1,0 +1,27 @@
+.ask-form { display: grid; gap: .6rem; }
+.ask-line { display: flex; align-items: center; gap: .4rem; background: #fff; border-radius: 999px; padding: .3rem .3rem .3rem 1.1rem; box-shadow: inset 0 0 0 2px var(--green, #0c5a43); }
+.ask-line:focus-within { box-shadow: inset 0 0 0 2px var(--green, #0c5a43), 0 0 0 4px #c6f26b; }
+.ask-line input { flex: 1; min-width: 0; min-height: 42px; border: 0; background: none; color: #10201a; font: 400 1rem/1.3 var(--text); outline: 0; }
+.ask-line input::placeholder { color: #51625b; opacity: 1; }
+.ask-line button { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--green, #0c5a43); color: #fff; cursor: pointer; }
+.ask-line button:hover { background: #07382b; }
+.busy .ask-line button, .busy .ask-chips { opacity: .45; pointer-events: none; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ask-chips button { min-height: 38px; padding: .4rem .9rem; border: 0; border-radius: 999px; background: #e6f1ea; color: #10201a; font: 500 .92rem/1.25 var(--text); text-align: left; cursor: pointer; }
+.ask-chips button:hover { background: #c6f26b; }
+.ask-credit { color: #465950; font-size: .9rem; line-height: 1.4; }
+.ask-mail { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem 1.1rem; border-radius: 999px; background: var(--green, #0c5a43); color: #fff; font: 500 .95rem/1.2 var(--text); text-decoration: none; }
+.ask-mail:hover { background: #07382b; color: #fff; }
+.ask-text { white-space: pre-line; overflow-wrap: anywhere; }
+.ask-dots { display: inline-flex; gap: .3rem; padding: .5rem 0; }
+.ask-dots i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--green, #0c5a43); animation: ask-dot 1s infinite; }
+.ask-dots i:nth-child(2) { animation-delay: .15s; } .ask-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes ask-dot { 50% { transform: translateY(-.35rem); opacity: .4; } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 800px) { .ask-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; } .ask-chips::-webkit-scrollbar { display: none; } .ask-chips button { flex: none; } }
+@media (prefers-reduced-motion: reduce) { .ask-dots i { animation: none; } }
+/* While talking to me, the rest of the day steps aside */
+.asking :is(main, .day, #signs) { opacity: 0 !important; pointer-events: none; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.ask-back { min-height: 44px; padding: 0 1.2rem; border: 0; border-radius: 999px; background: #fff; color: #10201a; font: 500 1rem/1.2 var(--text); cursor: pointer; }
+.ask-back:hover { background: #c6f26b; }
+@media (min-width: 801px) { .live section .ask-chips { gap: .35rem; } .live section .ask-chips button { padding-inline: .7rem; font-size: .88rem; white-space: nowrap; } }

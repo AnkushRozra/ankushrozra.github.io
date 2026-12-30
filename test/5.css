@@ -1,0 +1,25 @@
+.t5-bar { position: absolute; z-index: 3; left: 50%; bottom: 7.4rem; transform: translateX(-50%); width: min(100% - 2rem, 36rem); transition: opacity .4s; }
+.t5-bar.off { opacity: 0; pointer-events: none; }
+.t5-bar .ask-line { min-height: 58px; background: #fff; box-shadow: 0 12px 40px #07382b40; padding: .45rem .45rem .45rem 1.4rem; }
+.t5-bar .ask-line:focus-within { box-shadow: 0 0 0 3px #0c5a43, 0 0 0 7px #c6f26b; }
+.t5-bar .ask-form { display: flex; flex-direction: column-reverse; }
+.t5-bar .ask-chips { justify-content: center; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s; }
+.t5-bar:is(:hover, :focus-within) .ask-chips { opacity: 1; transform: none; pointer-events: auto; }
+.t5-bar .ask-chips button { background: #fff; box-shadow: 0 4px 14px #07382b30; } .t5-bar .ask-chips button:hover { background: #c6f26b; }
+.t5-credit { width: max-content; max-width: 100%; margin: .45rem auto 0; padding: .1rem .8rem; border-radius: 99px; background: #fff; text-align: center; }
+.t5-card { background: #fff; border-radius: 22px; padding: 1.5rem; box-shadow: 0 18px 50px #07382b2e; max-height: min(60dvh, 30rem); overflow-y: auto; }
+.t5-card > * + * { margin-top: .6rem; }
+.t5-card h2 { font-size: 1.4rem; }
+.t5-card .ask-text { font-size: 1.08rem; }
+.t5-where { color: #0c5a43; font-weight: 600; min-height: 1.5rem; }
+.t5-on section { display: none !important; }
+.live .t5-card .row { padding-left: 0; align-items: center; }
+@media (max-width: 800px) {
+  .t5-bar { bottom: calc(max(.7rem, env(safe-area-inset-bottom)) + 3.6rem + max(0px, var(--kb, 0px) - 3.6rem)); width: calc(100% - 1.5rem); }
+  .t5-bar .ask-line { min-height: 52px; }
+  .t5-bar .ask-chips { display: none; } .t5-bar:focus-within .ask-chips { display: flex; }
+  .t5-credit { font-size: .82rem; margin-top: .3rem; }
+  .live main { bottom: calc(max(.7rem, env(safe-area-inset-bottom)) + 9.6rem); }
+  .live section, .live .intro, .t5-card { max-height: 38dvh; }
+  .t5-card { padding: .85rem 1rem; border-radius: 18px; } .t5-card h2 { font-size: 1.1rem; } .t5-card .ask-text { font-size: .98rem; }
+}

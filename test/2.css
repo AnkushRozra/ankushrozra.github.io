@@ -1,0 +1,10 @@
+.end .ask-credit { margin-top: .5rem; }
+.end .ask-mail { display: none; }
+@media (max-width: 800px), (max-height: 500px) and (orientation: landscape) {
+  .live .end > p:first-of-type { display: block; }
+  .live .end .ask-credit { font-size: .85rem; }
+  .live .end .connect li:not(:first-child) { display: none; }
+  .live .end .connect { grid-template-columns: 1fr; }
+  .live .end .sunrise { min-height: 48px; font-size: 1rem; padding-block: .5rem; }
+  .live section.end { max-height: 52dvh; }
+}
