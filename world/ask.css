@@ -5,7 +5,10 @@
 .ask-line input::placeholder { color: #51625b; opacity: 1; }
 .ask-line button { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--green, #0c5a43); color: #fff; cursor: pointer; }
 .ask-line button:hover { background: #07382b; }
-.busy .ask-line button, .busy .ask-chips { opacity: .45; pointer-events: none; }
+.ask-line .ask-mic { background: none; color: var(--green, #0c5a43); }
+.ask-line .ask-mic:hover { background: #e6f1ea; }
+.ask-form :is(.ask-note, .nexus-voice-note) { padding: 0 .4rem; color: #465950; font-size: .9rem; line-height: 1.4; opacity: 1; }
+.busy .ask-line button[type="submit"], .busy .ask-chips { opacity: .45; pointer-events: none; }
 .ask-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .ask-chips button { min-height: 38px; padding: .4rem .9rem; border: 0; border-radius: 999px; background: #e6f1ea; color: #10201a; font: 500 .92rem/1.25 var(--text); text-align: left; cursor: pointer; }
 .ask-chips button:hover { background: #c6f26b; }

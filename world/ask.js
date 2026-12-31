@@ -14,7 +14,8 @@ const tidy = (t) => t.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").replace(/^\s*
 
 let link, job, fresh = false;
 const visitor = () => { try { return sessionStorage.ask ??= "site_" + crypto.randomUUID(); } catch { return "site_" + Math.random().toString(36).slice(2); } };
-const load = () => window.io ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = HOST + "/socket.io.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+const script = (path) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = HOST + path; s.onload = ok; s.onerror = no; document.head.append(s); });
+const load = () => window.io ? Promise.resolve() : script("/socket.io.min.js");
 // Connects on the first question (or when someone starts typing), not on page load.
 function connect() {
   return link ??= (async () => {
@@ -24,7 +25,7 @@ function connect() {
       const give = setTimeout(() => { s.close(); no(new Error(OFF)); }, 12000);
       s.on("connect", () => s.emit("auth", { apiKey: KEY, deviceId: visitor(), pageUrl: location.href, pageTitle: document.title, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, language: navigator.language, referrer: document.referrer || null }));
       let misses = 0; s.on("connect_error", () => { if (++misses === 3) { clearTimeout(give); s.close(); no(new Error(OFF)); } });
-      s.on("auth.success", () => { misses = -1e9; clearTimeout(give); ok(s); });
+      s.on("auth.success", (d) => { misses = -1e9; clearTimeout(give); if (d.config?.voice_input === false) document.querySelectorAll(".ask-mic").forEach((m) => m.remove()); ok(s); });
       s.on("auth.error", () => { clearTimeout(give); s.close(); no(new Error(OFF)); });
       s.on("chat.delta", (d) => { if (job) { job.text += d.delta; job.onText?.(tidy(job.text)); } });
       s.on("chat.done", (d) => job?.ok(tidy(d.fullText || job.text)));
@@ -53,13 +54,27 @@ const wantsMail = (t) => /email me/i.test(t);
 const DOTS = '<span class="ask-dots"><i></i><i></i><i></i></span>';
 const mailButton = () => el(`<a class="ask-mail" href="${mail}">Email me</a>`);
 
-// One line to type in, a send button and a few questions to tap.
+// Speak instead of typing: NexusAI's own microphone button, fetched on the first tap. What you say lands in the text box, to check and send.
+const canSpeak = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+function microphone(f) {
+  const mic = $(".ask-mic", f), line = $(".ask-line", f); if (!canSpeak) return mic.remove();
+  mic.onclick = async () => {
+    mic.disabled = true; $(".ask-note", f)?.remove();
+    try { if (!window.NexusVoice) await script("/api/help-page/voice.js"); } catch { mic.disabled = false; return line.after(el(`<p class="ask-note" role="status">Voice is offline right now. You can still type.</p>`)); }
+    window.NexusVoice.attach(mic, { input: () => f.input, url: `${HOST}/api/help-page/voice?apiKey=${KEY}` }); mic.focus({ preventScroll: true }); mic.click();
+  };
+  // Never listen from a chat that is no longer on the screen. The "Listening" line changes twice a second.
+  const seen = () => mic.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) ?? mic.getClientRects().length > 0;
+  new MutationObserver(() => { if (mic.classList.contains("nexus-voice-on") && !seen()) mic.click(); }).observe(f, { childList: true, subtree: true });
+}
+
+// One line to type in, a microphone, a send button and a few questions to tap.
 function composer(onAsk, { hint = "Ask me anything", chips = asks, label = "Your question" } = {}) {
-  const f = el(`<form class="ask-form"><div class="ask-line"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${hint}" aria-label="${label}"><button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="ask-chips"></div></form>`);
+  const f = el(`<form class="ask-form"><div class="ask-line"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${hint}" aria-label="${label}"><button type="button" class="ask-mic" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button><button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="ask-chips"></div></form>`);
   const input = $("input", f);
   const go = async (q) => { q = q.trim(); if (!q || f.classList.contains("busy")) return; f.classList.add("busy"); input.value = ""; try { await onAsk(q); } finally { f.classList.remove("busy"); } };
   f.setChips = (list) => $(".ask-chips", f).replaceChildren(...list.map((q) => { const b = el(`<button type="button"></button>`); b.textContent = q; b.onclick = () => go(q); return b; }));
-  f.setChips(chips); f.input = input; f.go = go;
+  f.setChips(chips); f.input = input; f.go = go; microphone(f);
   f.addEventListener("submit", (e) => { e.preventDefault(); go(input.value); });
   input.addEventListener("focus", () => connect().catch(() => {}), { once: true });
   input.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); }); // arrow keys move the day along; not while typing
