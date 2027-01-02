@@ -1,13 +1,13 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "total": {
-    "activecollab": 65216,
-    "wordpress": 31588,
-    "kisi": 18750,
-    "instagramreeldownloader": 8941,
-    "hubstaff": 8055,
-    "keka": 5432,
-    "shelly-control": 5058,
-    "sqlsimplify": 4859
+    "activecollab": 65740,
+    "wordpress": 32028,
+    "kisi": 19202,
+    "instagramreeldownloader": 8944,
+    "hubstaff": 8057,
+    "keka": 5435,
+    "shelly-control": 5486,
+    "sqlsimplify": 4860
   }
 }
